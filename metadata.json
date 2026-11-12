@@ -1,0 +1,6 @@
+{
+  "name": "AuraClean - AI Provenance & Watermark Inspector",
+  "description": "Inspect and verify C2PA Content Credentials, detect SynthID and pixel watermarks, remove all hidden metadata and watermark traces, and export to local encrypted storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
