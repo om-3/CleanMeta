@@ -61,6 +61,8 @@ export interface ImageAnalysisReport {
   width: number;
   height: number;
   thumbnailUrl: string;
+  originalFile?: File;
+  originalBlob?: Blob;
   c2pa: C2paManifestData;
   metadata: ExifXmpData;
   spectral: SpectralAnalysisResult;
@@ -533,6 +535,8 @@ export async function inspectImageFile(file: File): Promise<ImageAnalysisReport>
     width: img.naturalWidth || 512,
     height: img.naturalHeight || 512,
     thumbnailUrl: blobUrl,
+    originalFile: file,
+    originalBlob: file,
     c2pa,
     metadata,
     spectral,

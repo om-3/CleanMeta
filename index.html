@@ -3,6 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        let _activeFetch = window.fetch ? window.fetch.bind(window) : undefined;
+        Object.defineProperty(window, 'fetch', {
+          get: function() { return _activeFetch; },
+          set: function(newFetch) { _activeFetch = newFetch; },
+          configurable: true,
+          enumerable: true
+        });
+      } catch (e) {
+        // Fallback gracefully
+      }
+    </script>
     <title>AuraClean - AI Provenance & Watermark Inspector</title>
     <meta name="description" content="Inspect and verify C2PA Content Credentials, detect SynthID and pixel watermarks, remove all hidden metadata and watermark traces, and export to local encrypted storage." />
     <meta property="og:title" content="AuraClean - AI Provenance & Watermark Inspector" />

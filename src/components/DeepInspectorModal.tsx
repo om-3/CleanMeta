@@ -45,9 +45,16 @@ export const DeepInspectorModal: React.FC<DeepInspectorModalProps> = ({
   const handleRunPurify = async () => {
     setIsPurifying(true);
     try {
-      // Fetch or convert report thumbnail to file/blob
-      const res = await fetch(report.thumbnailUrl);
-      const blob = await res.blob();
+      // Use original blob directly to avoid network/blob fetch overhead
+      let blob: Blob;
+      if (report.originalBlob) {
+        blob = report.originalBlob;
+      } else if (report.originalFile) {
+        blob = report.originalFile;
+      } else {
+        const res = await window.fetch(report.thumbnailUrl);
+        blob = await res.blob();
+      }
       const result = await sanitizeImage(blob, report.fileName, {
         mode: 'deep_clean',
         neutralizeSynthId: true,
